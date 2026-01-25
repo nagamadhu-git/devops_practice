@@ -223,3 +223,132 @@ ec2-user    4495    2717  0 10:35 pts/1    00:00:00 grep --color=auto sshd
 ### kill (example - showing command only, not killing critical process)
 kill <PID>
 
+### ps -ef | grep sshd - find running process
+root        2120       1  0 09:23 ?        00:00:00 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+root        2234    2120  0 09:24 ?        00:00:00 sshd: ec2-user [priv]
+ec2-user    2251    2234  0 09:25 ?        00:00:00 sshd: ec2-user@pts/0
+root        2711    2120  0 09:39 ?        00:00:00 sshd: ec2-user [priv]
+ec2-user    2716    2711  0 09:39 ?        00:00:00 sshd: ec2-user@pts/1
+ec2-user    4969    2717  0 10:51 pts/1    00:00:00 grep --color=auto sshd
+
+### pgrep sshd - get process ID
+2120
+2234
+2251
+2711
+2716
+
+### top - CPU and memory usage snapshot
+top - 10:51:34 up  1:27,  2 users,  load average: 0.00, 0.00, 0.00
+Tasks: 102 total,   1 running, 101 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  6.2 sy,  0.0 ni, 93.8 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :    961.4 total,    598.2 free,    127.5 used,    235.7 buff/cache
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.    696.3 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0  106628  17092  10712 S   0.0   1.7   0:00.91 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+      3 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 rcu_gp
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 rcu_par_gp
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 slub_flushwq
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 netns
+      8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/0:0H-events_highpri
+     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 mm_percpu_wq
+     11 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_kthread
+     12 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_rude_kthread
+     13 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_trace_kthread
+     14 root      20   0       0      0      0 S   0.0   0.0   0:00.08 ksoftirqd/0
+     15 root      20   0       0      0      0 I   0.0   0.0   0:00.08 rcu_preempt
+     16 root      rt   0       0      0      0 S   0.0   0.0   0:00.02 migration/0
+     18 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0
+     20 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kdevtmpfs
+     21 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 inet_frag_wq
+     22 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kauditd
+     23 root      20   0       0      0      0 S   0.0   0.0   0:00.00 khungtaskd
+     24 root      20   0       0      0      0 S   0.0   0.0   0:00.00 oom_reaper
+     27 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 writeback
+     28 root      20   0       0      0      0 S   0.0   0.0   0:00.14 kcompactd0
+     29 root      39  19       0      0      0 S   0.0   0.0   0:00.00 khugepaged
+     30 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 cryptd
+     31 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kintegrityd
+     32 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kblockd
+     33 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 blkcg_punt_bio
+     34 root      20   0       0      0      0 S   0.0   0.0   0:00.00 xen-balloon
+     35 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 tpm_dev_wq
+     36 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 md
+     37 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 edac-poller
+     38 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 watchdogd
+     39 root       0 -20       0      0      0 I   0.0   0.0   0:00.06 kworker/0:1H-kblockd
+     46 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kswapd0
+     77 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 xfsalloc
+     78 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 xfs_mru_cache
+     81 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kthrotld
+     96 root      20   0       0      0      0 S   0.0   0.0   0:00.00 xenbus
+     97 root      20   0       0      0      0 S   0.0   0.0   0:00.00 xenwatch
+    136 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 nvme-wq
+    138 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 nvme-reset-wq
+    140 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 nvme-delete-wq
+    173 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 mld
+    174 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 ipv6_addrconf
+    184 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kstrp
+    193 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 zswap-shrink
+    194 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/u31:0
+   1041 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 xfs-buf/xvda1
+   1042 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 xfs-conv/xvda1
+   1043 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 xfs-reclaim/xvd
+   1044 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 xfs-blockgc/xvd
+   1045 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 xfs-inodegc/xvd
+   1046 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 xfs-log/xvda1
+   1047 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 xfs-cil/xvda1
+   1048 root      20   0       0      0      0 S   0.0   0.0   0:01.27 xfsaild/xvda1
+   1096 root      20   0   53608  16364  15248 S   0.0   1.7   0:00.21 systemd-journal
+   1764 root      20   0   32240  11572   8420 S   0.0   1.2   0:00.06 systemd-udevd
+   1781 systemd+  20   0   22552  13764  10428 S   0.0   1.4   0:00.05 systemd-resolve
+   1789 root      16  -4   21184   2276   1520 S   0.0   0.2   0:00.01 auditd
+   1791 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 rpciod
+   1793 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 xprtiod
+   1879 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 ata_sff
+   1895 root      20   0       0      0      0 S   0.0   0.0   0:00.00 scsi_eh_0
+   1903 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 scsi_tmf_0
+   1907 root      20   0       0      0      0 S   0.0   0.0   0:00.00 scsi_eh_1
+   1912 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 scsi_tmf_1
+   1960 root      20   0   16352   6372   5492 S   0.0   0.6   0:00.00 systemd-inhibit
+   1963 libstor+  20   0    2772   1932   1768 S   0.0   0.2   0:00.02 lsmd
+   1966 root      20   0   16836   7908   6916 S   0.0   0.8   0:00.01 systemd-homed
+   1967 root      20   0   18820   9984   7756 S   0.0   1.0   0:00.05 systemd-logind
+   1968 dbus      20   0    8484   4032   3432 S   0.0   0.4   0:00.00 dbus-broker-lau
+   1970 systemd+  20   0  236936   9832   8520 S   0.0   1.0   0:00.04 systemd-network
+   1976 dbus      20   0    5248   2828   2372 S   0.0   0.3   0:00.04 dbus-broker
+   1997 root      20   0    2684   1144   1048 S   0.0   0.1   0:00.00 acpid
+   2004 root      20   0  281944   3640   2752 S   0.0   0.4   0:00.05 gssproxy
+   2116 root      20   0 1240172  18020  10252 S   0.0   1.8   0:00.17 amazon-ssm-agen
+   2120 root      20   0   14376   8596   7384 S   0.0   0.9   0:00.01 sshd
+   2127 root      20   0    4764   2560   2376 S   0.0   0.3   0:00.00 atd
+   2131 root      20   0  221360   1072    984 S   0.0   0.1   0:00.06 agetty
+   2132 root      20   0  221404   1080    984 S   0.0   0.1   0:00.00 agetty
+   2149 chrony    20   0   86452   3956   3264 S   0.0   0.4   0:00.12 chronyd
+   2234 root      20   0   15840  10172   8468 S   0.0   1.0   0:00.01 sshd
+   2237 root      20   0   16352   6844   5956 S   0.0   0.7   0:00.02 systemd-userdbd
+   2242 ec2-user  20   0   21876  13904  10440 S   0.0   1.4   0:00.06 systemd
+   2244 ec2-user  20   0  108116   6524      0 S   0.0   0.7   0:00.00 (sd-pam)
+   2251 ec2-user  20   0   15840   6092   4388 S   0.0   0.6   0:00.06 sshd
+   2252 ec2-user  20   0  224176   5104   3548 S   0.0   0.5   0:00.08 bash
+   2711 root      20   0   15840  10176   8476 S   0.0   1.0   0:00.01 sshd
+   2716 ec2-user  20   0   15840   6088   4388 S   0.0   0.6   0:00.25 sshd
+   2717 ec2-user  20   0  225424   6300   3564 S   0.0   0.6   0:00.24 bash
+   3473 root      20   0       0      0      0 I   0.0   0.0   0:00.04 kworker/u30:2-events_unbound
+   3925 root      20   0       0      0      0 I   0.0   0.0   0:00.09 kworker/0:1-events_power_efficient
+   4640 root      20   0       0      0      0 I   0.0   0.0   0:00.01 kworker/u30:0-writeback
+   4641 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker/0:3-cgroup_release
+   4852 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker/u30:1-events_unbound
+   4853 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker/u30:3
+   4854 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker/0:0-cgroup_free
+   4855 root      20   0   16712   6808   5920 S   0.0   0.7   0:00.00 systemd-userwor
+   4856 root      20   0   16712   6760   5880 S   0.0   0.7   0:00.00 systemd-userwor
+   4857 root      20   0   16712   6752   5868 S   0.0   0.7   0:00.00 systemd-userwor
+   4933 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker/0:2-cgroup_free
+   4971 ec2-user  20   0  223888   3196   2720 R   0.0   0.3   0:00.00 top
+
+### kill -9 PID - force kill example
+kill -9 <PID>
+
