@@ -45,3 +45,36 @@ file_
 file_directory.txt
 sample.txt
 
+### ls -ltr - list files by time (latest last)
+total 36
+-rw-r--r--. 1 ec2-user ec2-user   717 Jan  6 11:08 README.md
+-rw-r--r--. 1 ec2-user ec2-user  3427 Jan 25 10:29 logs.txt
+-rw-r--r--. 1 ec2-user ec2-user 17049 Jan 25 10:35 process.txt
+-rw-r--r--. 1 ec2-user ec2-user   904 Jan 25 10:42 permissions.txt
+-rw-r--r--. 1 ec2-user ec2-user   870 Jan 25 10:51 file_directory.txt
+
+### ls -lh - human readable file sizes
+total 36K
+-rw-r--r--. 1 ec2-user ec2-user  717 Jan  6 11:08 README.md
+-rw-r--r--. 1 ec2-user ec2-user 1.3K Jan 25 10:51 file_directory.txt
+-rw-r--r--. 1 ec2-user ec2-user 3.4K Jan 25 10:29 logs.txt
+-rw-r--r--. 1 ec2-user ec2-user  904 Jan 25 10:42 permissions.txt
+-rw-r--r--. 1 ec2-user ec2-user  17K Jan 25 10:35 process.txt
+
+### du -sh * - directory sizes (disk usage)
+4.0K	README.md
+4.0K	file_directory.txt
+4.0K	logs.txt
+4.0K	permissions.txt
+20K	process.txt
+
+### Top 10 largest files/directories
+36K	.
+20K	./process.txt
+4.0K	./permissions.txt
+4.0K	./logs.txt
+4.0K	./file_directory.txt
+4.0K	./README.md
+
+### find . -name "*.log" - find log files
+
