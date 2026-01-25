@@ -1,0 +1,47 @@
+### pwd - present working directory
+/home/ec2-user/devops_practice/linux
+
+### ls - list files and directories
+README.md
+file_directory.txt
+
+### ls -l - long listing
+total 8
+-rw-r--r--. 1 ec2-user ec2-user 717 Jan  6 11:08 README.md
+-rw-r--r--. 1 ec2-user ec2-user 165 Jan 25 09:47 file_directory.txt
+
+### mkdir demo_dir - create directory
+README.md
+demo_dir
+file_directory.txt
+
+### touch sample.txt - create file
+### cp sample.txt sample_copy.txt - copy file
+README.md
+demo_dir
+file_
+file_directory.txt
+sample.txt
+sample_copy.txt
+
+### mv sample_copy.txt renamed.txt - rename file
+README.md
+demo_dir
+file_
+file_directory.txt
+renamed.txt
+sample.txt
+
+### rm renamed.txt - delete file
+README.md
+demo_dir
+file_
+file_directory.txt
+sample.txt
+
+### rm -rf demo_dir - delete directory
+README.md
+file_
+file_directory.txt
+sample.txt
+
