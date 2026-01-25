@@ -1,0 +1,27 @@
+### ls -l - check file permissions
+total 36
+-rw-r--r--. 1 ec2-user ec2-user   717 Jan  6 11:08 README.md
+-rw-r--r--. 1 ec2-user ec2-user   823 Jan 25 10:17 file_directory.txt
+-rw-r--r--. 1 ec2-user ec2-user  3427 Jan 25 10:29 logs.txt
+-rw-r--r--. 1 ec2-user ec2-user    35 Jan 25 10:40 permissions.txt
+-rw-r--r--. 1 ec2-user ec2-user 17049 Jan 25 10:35 process.txt
+
+### touch perm_test.txt - create test file
+-rw-r--r--. 1 ec2-user ec2-user 0 Jan 25 10:41 perm_test.txt
+
+### chmod 644 perm_test.txt - change permissions using numbers
+-rw-r--r--. 1 ec2-user ec2-user 0 Jan 25 10:41 perm_test.txt
+
+### chmod +x perm_test.txt - add execute permission
+-rwxr-xr-x. 1 ec2-user ec2-user 0 Jan 25 10:41 perm_test.txt
+
+### ls -l - check owner and group
+-rwxr-xr-x. 1 ec2-user ec2-user 0 Jan 25 10:41 perm_test.txt
+
+### rm perm_test.txt - cleanup
+README.md
+file_directory.txt
+logs.txt
+permissions.txt
+process.txt
+
