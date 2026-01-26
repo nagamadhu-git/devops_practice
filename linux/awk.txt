@@ -1,0 +1,218 @@
+### awk '{print $1}' /etc/passwd - print first column
+root:x:0:0:root:/root:/bin/bash
+bin:x:1:1:bin:/bin:/sbin/nologin
+daemon:x:2:2:daemon:/sbin:/sbin/nologin
+adm:x:3:4:adm:/var/adm:/sbin/nologin
+lp:x:4:7:lp:/var/spool/lpd:/sbin/nologin
+sync:x:5:0:sync:/sbin:/bin/sync
+shutdown:x:6:0:shutdown:/sbin:/sbin/shutdown
+halt:x:7:0:halt:/sbin:/sbin/halt
+mail:x:8:12:mail:/var/spool/mail:/sbin/nologin
+operator:x:11:0:operator:/root:/sbin/nologin
+games:x:12:100:games:/usr/games:/sbin/nologin
+ftp:x:14:50:FTP
+nobody:x:65534:65534:Kernel
+dbus:x:81:81:System
+systemd-network:x:192:192:systemd
+systemd-oom:x:999:999:systemd
+systemd-resolve:x:193:193:systemd
+sshd:x:74:74:Privilege-separated
+rpc:x:32:32:Rpcbind
+libstoragemgmt:x:997:997:daemon
+systemd-coredump:x:996:996:systemd
+systemd-timesync:x:995:995:systemd
+chrony:x:994:994:chrony
+ec2-instance-connect:x:993:993::/home/ec2-instance-connect:/sbin/nologin
+stapunpriv:x:159:159:systemtap
+rpcuser:x:29:29:RPC
+tcpdump:x:72:72::/:/sbin/nologin
+ec2-user:x:1000:1000:EC2
+
+### awk '{print $1,$3}' /etc/passwd - print user and UID
+root:x:0:0:root:/root:/bin/bash 
+bin:x:1:1:bin:/bin:/sbin/nologin 
+daemon:x:2:2:daemon:/sbin:/sbin/nologin 
+adm:x:3:4:adm:/var/adm:/sbin/nologin 
+lp:x:4:7:lp:/var/spool/lpd:/sbin/nologin 
+sync:x:5:0:sync:/sbin:/bin/sync 
+shutdown:x:6:0:shutdown:/sbin:/sbin/shutdown 
+halt:x:7:0:halt:/sbin:/sbin/halt 
+mail:x:8:12:mail:/var/spool/mail:/sbin/nologin 
+operator:x:11:0:operator:/root:/sbin/nologin 
+games:x:12:100:games:/usr/games:/sbin/nologin 
+ftp:x:14:50:FTP 
+nobody:x:65534:65534:Kernel User:/:/sbin/nologin
+dbus:x:81:81:System bus:/:/sbin/nologin
+systemd-network:x:192:192:systemd Management:/:/usr/sbin/nologin
+systemd-oom:x:999:999:systemd OOM
+systemd-resolve:x:193:193:systemd 
+sshd:x:74:74:Privilege-separated 
+rpc:x:32:32:Rpcbind 
+libstoragemgmt:x:997:997:daemon for
+systemd-coredump:x:996:996:systemd Dumper:/:/usr/sbin/nologin
+systemd-timesync:x:995:995:systemd Synchronization:/:/usr/sbin/nologin
+chrony:x:994:994:chrony user:/var/lib/chrony:/sbin/nologin
+ec2-instance-connect:x:993:993::/home/ec2-instance-connect:/sbin/nologin 
+stapunpriv:x:159:159:systemtap user:/var/lib/stapunpriv:/sbin/nologin
+rpcuser:x:29:29:RPC User:/var/lib/nfs:/sbin/nologin
+tcpdump:x:72:72::/:/sbin/nologin 
+ec2-user:x:1000:1000:EC2 User:/home/ec2-user:/bin/bash
+
+### awk -F ':' '{print $1}' /etc/passwd - custom delimiter
+root
+bin
+daemon
+adm
+lp
+sync
+shutdown
+halt
+mail
+operator
+games
+ftp
+nobody
+dbus
+systemd-network
+systemd-oom
+systemd-resolve
+sshd
+rpc
+libstoragemgmt
+systemd-coredump
+systemd-timesync
+chrony
+ec2-instance-connect
+stapunpriv
+rpcuser
+tcpdump
+ec2-user
+
+### awk '$3 > 1000 {print $1}' /etc/passwd - filter condition
+nobody:x:65534:65534:Kernel
+dbus:x:81:81:System
+systemd-network:x:192:192:systemd
+systemd-oom:x:999:999:systemd
+libstoragemgmt:x:997:997:daemon
+systemd-coredump:x:996:996:systemd
+systemd-timesync:x:995:995:systemd
+chrony:x:994:994:chrony
+stapunpriv:x:159:159:systemtap
+rpcuser:x:29:29:RPC
+ec2-user:x:1000:1000:EC2
+
+### df -h | awk '{print $1,$5}' - filesystem and usage
+Filesystem Use%
+devtmpfs 0%
+tmpfs 0%
+tmpfs 1%
+/dev/xvda1 21%
+tmpfs 0%
+/dev/xvda128 13%
+tmpfs 0%
+
+### ps -ef | awk '{print $2,$8}' - PID and command
+PID CMD
+1 /usr/lib/systemd/systemd
+2 [kthreadd]
+3 [rcu_gp]
+4 [rcu_par_gp]
+5 [slub_flushwq]
+6 [netns]
+8 [kworker/0:0H-events_highpri]
+10 [mm_percpu_wq]
+11 [rcu_tasks_kthread]
+12 [rcu_tasks_rude_kthread]
+13 [rcu_tasks_trace_kthread]
+14 [ksoftirqd/0]
+15 [rcu_preempt]
+16 [migration/0]
+18 [cpuhp/0]
+20 [kdevtmpfs]
+21 [inet_frag_wq]
+22 [kauditd]
+23 [khungtaskd]
+24 [oom_reaper]
+27 [writeback]
+28 [kcompactd0]
+29 [khugepaged]
+30 [cryptd]
+31 [kintegrityd]
+32 [kblockd]
+33 [blkcg_punt_bio]
+34 [xen-balloon]
+35 [tpm_dev_wq]
+36 [md]
+37 [edac-poller]
+38 [watchdogd]
+39 [kworker/0:1H-xfs-log/xvda1]
+74 [kswapd0]
+77 [xfsalloc]
+78 [xfs_mru_cache]
+81 [kthrotld]
+96 [xenbus]
+97 [xenwatch]
+136 [nvme-wq]
+138 [nvme-reset-wq]
+140 [nvme-delete-wq]
+173 [mld]
+174 [ipv6_addrconf]
+184 [kstrp]
+193 [zswap-shrink]
+194 [kworker/u31:0]
+1041 [xfs-buf/xvda1]
+1042 [xfs-conv/xvda1]
+1043 [xfs-reclaim/xvd]
+1044 [xfs-blockgc/xvd]
+1045 [xfs-inodegc/xvd]
+1046 [xfs-log/xvda1]
+1047 [xfs-cil/xvda1]
+1048 [xfsaild/xvda1]
+1096 /usr/lib/systemd/systemd-journald
+1764 /usr/lib/systemd/systemd-udevd
+1782 /usr/lib/systemd/systemd-resolved
+1788 [rpciod]
+1789 [xprtiod]
+1791 /sbin/auditd
+1886 [ata_sff]
+1938 [scsi_eh_0]
+1939 [scsi_tmf_0]
+1946 [scsi_eh_1]
+1947 [scsi_tmf_1]
+1961 /usr/bin/systemd-inhibit
+1964 /usr/bin/lsmd
+1967 /usr/lib/systemd/systemd-homed
+1968 /usr/lib/systemd/systemd-logind
+1969 /usr/bin/dbus-broker-launch
+1973 /usr/lib/systemd/systemd-networkd
+1977 dbus-broker
+1998 /usr/sbin/acpid
+2005 /usr/sbin/gssproxy
+2117 /usr/bin/amazon-ssm-agent
+2121 sshd:
+2128 /usr/sbin/atd
+2132 /sbin/agetty
+2133 /sbin/agetty
+2150 /usr/sbin/chronyd
+2235 sshd:
+2238 /usr/lib/systemd/systemd-userdbd
+2243 /usr/lib/systemd/systemd
+2245 (sd-pam)
+2252 sshd:
+2253 -bash
+2408 [kworker/0:1-mm_percpu_wq]
+2529 [kworker/u30:2-events_unbound]
+2709 [kworker/u30:0-writeback]
+2842 [kworker/0:2-cgroup_free]
+3026 [kworker/0:0-xfs-reclaim/xvda1]
+3084 systemd-userwork:
+3085 systemd-userwork:
+3086 systemd-userwork:
+3180 [kworker/0:3-mm_percpu_wq]
+3204 [kworker/u30:1]
+3259 ps
+3260 awk
+
+### free -m | awk 'NR==2 {print $4}' - free memory
+488
+
