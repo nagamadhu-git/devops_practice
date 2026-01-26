@@ -1,0 +1,43 @@
+### df -h - disk space usage (human readable)
+Filesystem      Size  Used Avail Use% Mounted on
+devtmpfs        4.0M     0  4.0M   0% /dev
+tmpfs           481M     0  481M   0% /dev/shm
+tmpfs           193M  440K  192M   1% /run
+/dev/xvda1      8.0G  1.7G  6.3G  21% /
+tmpfs           481M     0  481M   0% /tmp
+/dev/xvda128     10M  1.3M  8.7M  13% /boot/efi
+tmpfs            97M     0   97M   0% /run/user/1000
+
+### du -sh * - size of directories/files
+4.0K	README.md
+4.0K	disk_memory.txt
+4.0K	file_directory.txt
+8.0K	logs.txt
+4.0K	permissions.txt
+28K	process.txt
+
+### Top 10 disk usage (find large files)
+52K	.
+28K	./process.txt
+8.0K	./logs.txt
+4.0K	./permissions.txt
+4.0K	./file_directory.txt
+4.0K	./disk_memory.txt
+4.0K	./README.md
+
+### free -m - memory usage in MB
+               total        used        free      shared  buff/cache   available
+Mem:             961         130         612           0         218         693
+Swap:              0           0           0
+
+### free -h - memory usage (human readable)
+               total        used        free      shared  buff/cache   available
+Mem:           961Mi       130Mi       612Mi       0.0Ki       218Mi       693Mi
+Swap:             0B          0B          0B
+
+### df -h | grep /dev - check mounted disks
+devtmpfs        4.0M     0  4.0M   0% /dev
+tmpfs           481M     0  481M   0% /dev/shm
+/dev/xvda1      8.0G  1.7G  6.3G  21% /
+/dev/xvda128     10M  1.3M  8.7M  13% /boot/efi
+
