@@ -1,0 +1,66 @@
+### systemctl status sshd - check service status
+● sshd.service - OpenSSH server daemon
+     Loaded: loaded (/usr/lib/systemd/system/sshd.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-01-26 07:00:16 UTC; 26min ago
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+   Main PID: 2121 (sshd)
+      Tasks: 1 (limit: 1120)
+     Memory: 5.4M
+        CPU: 73ms
+     CGroup: /system.slice/sshd.service
+             └─2121 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+Jan 26 07:00:16 ip-172-31-14-208.ap-south-1.compute.internal systemd[1]: Starting sshd.service - OpenSSH server daemon...
+Jan 26 07:00:16 ip-172-31-14-208.ap-south-1.compute.internal sshd[2121]: Server listening on 0.0.0.0 port 22.
+Jan 26 07:00:16 ip-172-31-14-208.ap-south-1.compute.internal sshd[2121]: Server listening on :: port 22.
+Jan 26 07:00:16 ip-172-31-14-208.ap-south-1.compute.internal systemd[1]: Started sshd.service - OpenSSH server daemon.
+Jan 26 07:01:49 ip-172-31-14-208.ap-south-1.compute.internal sshd[2235]: Accepted publickey for ec2-user from 103.26.233.180 port 36274 ssh2: RSA SHA256:Kz6NXBjMSG6Da/Aur1CHKdyEl7kSeF3agEATZbaZyiM
+Jan 26 07:01:49 ip-172-31-14-208.ap-south-1.compute.internal sshd[2235]: pam_unix(sshd:session): session opened for user ec2-user(uid=1000) by (uid=0)
+
+### systemctl restart sshd - restart service (command reference)
+systemctl restart sshd
+
+### systemctl start sshd - start service (command reference)
+systemctl start sshd
+
+### systemctl stop sshd - stop service (command reference)
+systemctl stop sshd
+
+### journalctl -u sshd - last 10 log entries
+Jan 25 10:58:23 ip-172-31-14-208.ap-south-1.compute.internal sshd[2120]: Received signal 15; terminating.
+Jan 25 10:58:23 ip-172-31-14-208.ap-south-1.compute.internal systemd[1]: Stopping sshd.service - OpenSSH server daemon...
+Jan 25 10:58:23 ip-172-31-14-208.ap-south-1.compute.internal systemd[1]: sshd.service: Deactivated successfully.
+Jan 25 10:58:23 ip-172-31-14-208.ap-south-1.compute.internal systemd[1]: Stopped sshd.service - OpenSSH server daemon.
+-- Boot 6c3cd283013c4e978b2019a7e02ea0ff --
+Jan 26 07:00:16 ip-172-31-14-208.ap-south-1.compute.internal systemd[1]: Starting sshd.service - OpenSSH server daemon...
+Jan 26 07:00:16 ip-172-31-14-208.ap-south-1.compute.internal sshd[2121]: Server listening on 0.0.0.0 port 22.
+Jan 26 07:00:16 ip-172-31-14-208.ap-south-1.compute.internal sshd[2121]: Server listening on :: port 22.
+Jan 26 07:00:16 ip-172-31-14-208.ap-south-1.compute.internal systemd[1]: Started sshd.service - OpenSSH server daemon.
+Jan 26 07:01:49 ip-172-31-14-208.ap-south-1.compute.internal sshd[2235]: Accepted publickey for ec2-user from 103.26.233.180 port 36274 ssh2: RSA SHA256:Kz6NXBjMSG6Da/Aur1CHKdyEl7kSeF3agEATZbaZyiM
+Jan 26 07:01:49 ip-172-31-14-208.ap-south-1.compute.internal sshd[2235]: pam_unix(sshd:session): session opened for user ec2-user(uid=1000) by (uid=0)
+
+### journalctl -xe - recent system errors
+Jan 26 07:26:26 ip-172-31-14-208.ap-south-1.compute.internal ec2net[3027]: Using existing cfgfile /run/systemd/network/70-enX0.network
+Jan 26 07:26:26 ip-172-31-14-208.ap-south-1.compute.internal ec2net[3027]: [get_meta] Querying IMDS for mac
+Jan 26 07:26:26 ip-172-31-14-208.ap-south-1.compute.internal ec2net[3027]: [get_meta] Querying IMDS for mac
+Jan 26 07:26:26 ip-172-31-14-208.ap-south-1.compute.internal ec2net[3027]: [get_meta] Querying IMDS for network/interfaces/macs/0a:92:1c:18:21:1b/local-ipv4s
+Jan 26 07:26:26 ip-172-31-14-208.ap-south-1.compute.internal ec2net[3027]: Called trap
+Jan 26 07:26:26 ip-172-31-14-208.ap-south-1.compute.internal ec2net[3027]: No networkd reload needed
+Jan 26 07:26:26 ip-172-31-14-208.ap-south-1.compute.internal systemd[1]: refresh-policy-routes@enX0.service: Deactivated successfully.
+░░ Subject: Unit succeeded
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ The unit refresh-policy-routes@enX0.service has successfully entered the 'dead' state.
+Jan 26 07:26:26 ip-172-31-14-208.ap-south-1.compute.internal audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=refresh-policy-routes@enX0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Jan 26 07:26:26 ip-172-31-14-208.ap-south-1.compute.internal audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=refresh-policy-routes@enX0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Jan 26 07:26:26 ip-172-31-14-208.ap-south-1.compute.internal systemd[1]: Finished refresh-policy-routes@enX0.service - Refresh policy routes for enX0.
+░░ Subject: A start job for unit refresh-policy-routes@enX0.service has finished successfully
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit refresh-policy-routes@enX0.service has finished successfully.
+░░ 
+░░ The job identifier is 1930.
+
